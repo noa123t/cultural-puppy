@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cultural Puppy — 學習華語文化</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Press+Start+2P&display=swap');
+
+:root {
+  /* 鮮豔像素風配色 */
+  --pixel-bg: #1c1c2e;      /* 深色像素底 */
+  --pixel-paper: #2d2d44;   /* 卡片底色 */
+  --pixel-text: #ffffff;    /* 主要文字 */
+  --pixel-text-dark: #12121c;
+  --pixel-ink5: #4e4e70;    /* 邊框線 */
+  
+  --pixel-red: #ff3366;     /* 鮮豔紅 */
+  --pixel-redl: #5e2035;
+  --pixel-gold: #ffcc00;    /* 活力金 */
+  --pixel-goldl: #5c4d14;
+  --pixel-green: #00ffcc;   /* 電子綠 */
+  --pixel-greenl: #104d44;
+  --pixel-blue: #3399ff;    /* 經典藍 */
+  
+  --r: 0px; /* 方正無圓角 */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--pixel-bg);
+  color: var(--pixel-text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.pix-font {
+  font-family: 'Press Start 2P', cursive;
+}
+
+.app {
+  width: 100%;
+  max-width: 460px;
+  background: var(--pixel-bg);
+  border: 4px solid #fff;
+  box-shadow: 8px 8px 0px var(--pixel-blue);
+  position: relative;
+  min-height: 100vh;
+}
+.inner { padding: 1.25rem 1.25rem 2.5rem; position: relative; z-index: 1; }
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ── TITLE ── */
+.title-wrap { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; padding: 2rem 1.5rem; text-align: center; }
+.t-deco { font-size: 11px; letter-spacing: 3px; color: var(--pixel-green); font-weight: 700; text-transform: uppercase; }
+.t-main { font-family: 'Press Start 2P', cursive; font-size: 28px; color: var(--pixel-gold); line-height: 1.3; text-shadow: 4px 4px 0px var(--pixel-red); }
+.t-sub { font-size: 16px; letter-spacing: 4px; color: var(--pixel-text); font-weight: 700; margin-top: 5px;}
+.pixel-dog-container {
+  width: 140px;
+  height: 140px;
+  background: var(--pixel-paper);
+  border: 4px solid var(--pixel-gold);
+  box-shadow: 4px 4px 0px var(--pixel-ink5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nick-wrap { width: 100%; max-width: 280px; display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.nick-lbl { font-size: 13px; color: var(--pixel-green); letter-spacing: 1px; font-weight: 700; text-align: left; }
+.nick-inp { padding: 12px; border: 4px solid var(--pixel-text); background: #000; font-size: 15px; color: #fff; outline: none; width: 100%; }
+.nick-inp:focus { border-color: var(--pixel-gold); }
+
+/* BUTTONS */
+.btn { padding: 12px 20px; border: 4px solid var(--pixel-text); background: var(--pixel-blue); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; transition: all .1s; width: 100%; box-shadow: 4px 4px 0px #000; }
+.btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #000; }
+.btn.red { background: var(--pixel-red); }
+
+/* ── LINEAR PROGRESS BAR ── */
+.map-progress-container {
+  padding: 14px 1.25rem;
+  background: var(--pixel-paper);
+  border-bottom: 4px solid #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.map-prog-lbl {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--pixel-green);
+  font-weight: 700;
+}
+.map-prog-bar-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.map-pixel-track {
+  flex: 1;
+  height: 24px;
+  background: #12121c;
+  border: 3px solid #fff;
+  padding: 2px;
+  position: relative;
+}
+.map-pixel-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--pixel-blue), var(--pixel-green));
+  transition: width 0.5s ease;
+  position: relative;
+}
+.map-pixel-fill::after {
+  content: '>>>>>>>>>';
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+  text-align: right;
+}
+.map-chest-node-svg {
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  user-select: none;
+  filter: grayscale(100%);
+  opacity: 0.5;
+}
+.map-chest-node-svg.unlocked {
+  filter: grayscale(0%);
+  opacity: 1;
+  animation: chest-glow 1s infinite alternate;
+}
+@keyframes chest-glow {
+  from { transform: scale(1); filter: drop-shadow(0 0 2px var(--pixel-gold)); }
+  to { transform: scale(1.15); filter: drop-shadow(0 0 6px var(--pixel-gold)); }
+}
+
+/* ── TOP BAR ── */
+.top-bar { display: flex; align-items: center; justify-content: space-between; padding: .75rem 0 1rem; position: relative; }
+.pname { font-size: 14px; color: var(--pixel-green); font-weight: 700; }
+.gem-pill { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border: 3px solid var(--pixel-gold); background: #000; font-size: 12px; font-weight: 700; color: var(--pixel-gold); }
+.gem-dot { width: 10px; height: 10px; background: var(--pixel-gold); box-shadow: 2px 2px 0px #8a6d00; }
+
+/* ── DOG SCENE ── */
+.dog-scene { background: #000; border: 4px solid var(--pixel-ink5); padding: 1rem; margin-bottom: 1.25rem; position: relative; min-height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.dog-nametag { font-size: 13px; color: var(--pixel-gold); letter-spacing: 1px; font-weight: 700; margin-bottom: 8px; }
+.dog-canvas { position: relative; width: 130px; height: 130px; }
+.dog-canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.lock-overlay { position: absolute; inset: 0; background: rgba(28,28,46,0.9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; z-index: 10; }
+.lock-ico-svg { width: 32px; height: 32px; fill: var(--pixel-red); }
+.lock-hint { font-size: 12px; color: var(--pixel-red); font-weight: 700; }
+
+/* ── LEVEL CARDS ── */
+.sec-title { font-size: 12px; letter-spacing: 2px; color: var(--pixel-green); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.sec-title::before, .sec-title::after { content: ''; flex: 1; height: 4px; background: var(--pixel-ink5); }
+.lvl-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 1.25rem; }
+.lvl-card { background: var(--pixel-paper); border: 4px solid var(--pixel-ink5); padding: 12px 16px; cursor: pointer; display: flex; align-items: center; gap: 16px; text-align: left; transition: all 0.1s; position: relative; box-shadow: 4px 4px 0px #000; }
+.lvl-card:hover:not(.locked) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--pixel-blue); border-color: #fff; }
+.lvl-card:active:not(.locked) { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #000; }
+.lvl-card.locked { opacity: 0.3; cursor: not-allowed; filter: brightness(0.4); }
+.lvl-card.done { border-color: var(--pixel-green); }
+.lvl-icon-box { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #12121c; border: 2px solid var(--pixel-ink5); }
+.lvl-icon-box svg { width: 32px; height: 32px; image-rendering: pixelated; }
+.lvl-info-text { flex: 1; }
+.lvl-name { font-size: 15px; color: #fff; font-weight: 900; }
+.lvl-score { font-size: 12px; color: var(--pixel-green); font-weight: 700; margin-top: 2px; }
+
+/* ── BOTTOM NAV ── */
+.bot-nav { display: flex; gap: 8px; margin-top: 1.25rem; }
+.nav-btn { flex: 1; padding: 12px; border: 4px solid var(--pixel-text); background: var(--pixel-paper); font-size: 13px; font-weight: 700; color: #fff; cursor: pointer; box-shadow: 4px 4px 0px #000; }
+.nav-btn:hover { background: #3d3d5c; }
+.nav-btn.on { border-color: var(--pixel-gold); color: var(--pixel-gold); background: #000; box-shadow: inset 3px 3px 0px rgba(0,0,0,0.5); }
+
+/* ── DETAIL ── */
+.det-header { display: flex; align-items: center; gap: 10px; padding: .75rem 0 1.25rem; }
+.back-btn { width: 36px; height: 36px; border: 4px solid #fff; background: var(--pixel-paper); cursor: pointer; color: #fff; font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0px #000; }
+.back-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px #000; }
+.det-title { font-size: 18px; font-weight: 900; color: var(--pixel-gold); }
+.act-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.25rem; }
+.act-card { padding: 1.25rem; border: 4px solid var(--pixel-ink5); cursor: pointer; text-align: center; background: var(--pixel-paper); box-shadow: 4px 4px 0px #000; }
+.act-card:hover { border-color: #fff; box-shadow: 4px 4px 0px var(--pixel-blue); }
+.act-lbl { font-size: 14px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 1px; }
+.act-desc { font-size: 11px; margin-top: 4px; color: var(--pixel-green); }
+
+/* ── LEARN ── */
+.lp-wrap { margin-bottom: 1.125rem; background: #000; padding: 8px; border: 3px solid var(--pixel-ink5); }
+.lp-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--pixel-green); font-weight: 700; margin-bottom: 5px; }
+.lp-bg { height: 10px; background: var(--pixel-paper); border: 2px solid #fff; }
+.lp-fill { height: 100%; background: var(--pixel-green); transition: width .4s; }
+.accordion { display: flex; flex-direction: column; gap: 8px; }
+.acc-item { border: 4px solid var(--pixel-ink5); background: var(--pixel-paper); }
+.acc-item.open { border-color: var(--pixel-gold); }
+.acc-head { display: flex; align-items: center; justify-content: space-between; padding: 12px; cursor: pointer; font-size: 14px; font-weight: 700; color: var(--pixel-gold); user-select: none; }
+.acc-arrow { font-size: 12px; color: #fff; }
+.acc-body { display: none; padding: 0 12px 12px; }
+.acc-item.open .acc-body { display: block; }
+.acc-note { font-size: 12px; color: #ffcbd6; background: var(--pixel-redl); border: 2px dashed var(--pixel-red); padding: 10px; margin-bottom: 10px; line-height: 1.6; }
+.vocab-list { display: flex; flex-direction: column; gap: 8px; }
+.vocab-item { padding: 10px; background: #000; border: 2px solid var(--pixel-ink5); }
+.vocab-zh { font-size: 16px; font-weight: 700; color: var(--pixel-green); }
+.vocab-pin { font-size: 12px; color: var(--pixel-gold); margin: 2px 0; }
+.vocab-mean { font-size: 13px; color: #fff; line-height: 1.6; }
+
+/* ── FLIP CARDS ── */
+.flip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 4px; }
+.flip-card { height: 90px; cursor: pointer; perspective: 700px; }
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform .4s; transform-style: preserve-3d; }
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back { position: absolute; inset: 0; border: 3px solid var(--pixel-ink5); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 8px; text-align: center; backface-visibility: hidden; }
+.flip-front { background: #000; }
+.flip-back { background: var(--pixel-redl); transform: rotateY(180deg); border-color: var(--pixel-red); }
+.flip-warn-badge { position: absolute; top: 4px; right: 5px; font-size: 10px; color: var(--pixel-red); font-weight: 900; }
+.flip-lbl { font-size: 12px; font-weight: 700; color: #fff; line-height: 1.4; }
+.flip-hint { font-size: 10px; color: var(--pixel-green); margin-top: 4px; }
+.flip-back-text { font-size: 11px; color: var(--pixel-green); line-height: 1.5; }
+
+/* ── QUIZ SCREEN ── */
+.quiz-top { display: flex; align-items: center; gap: 12px; padding: .75rem 0 1.25rem; }
+.quiz-meta { flex: 1; background: #000; padding: 8px; border: 3px solid var(--pixel-ink5); }
+.qi-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--pixel-gold); font-weight: 700; margin-bottom: 6px; }
+.qi-bg { height: 8px; background: var(--pixel-paper); border: 1px solid #fff; }
+.qi-fill { height: 100%; background: var(--pixel-red); transition: width .3s; }
+.quiz-lbl { font-size: 12px; color: var(--pixel-green); margin-bottom: 1rem; font-weight: 700; }
+.q-text { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 1.25rem; line-height: 1.7; background: var(--pixel-paper); padding: 12px; border-left: 6px solid var(--pixel-blue); }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt { padding: 14px; border: 4px solid var(--pixel-ink5); background: var(--pixel-paper); cursor: pointer; text-align: left; font-size: 13px; color: #fff; font-weight: 700; box-shadow: 4px 4px 0px #000; }
+.opt:hover:not(:disabled) { border-color: var(--pixel-gold); background: #3d3d5c; }
+.opt.correct { border-color: var(--pixel-green); background: var(--pixel-greenl); color: var(--pixel-green); }
+.opt.wrong { border-color: var(--pixel-red); background: var(--pixel-redl); color: var(--pixel-red); }
+.fb { margin-top: .875rem; padding: 12px; font-size: 12px; display: none; line-height: 1.6; border: 3px solid; font-weight: 700; }
+.fb.correct { background: var(--pixel-greenl); color: var(--pixel-green); border-color: var(--pixel-green); }
+.fb.wrong { background: var(--pixel-redl); color: var(--pixel-red); border-color: var(--pixel-red); }
+.next-btn { margin-top: 1rem; width: 100%; padding: 14px; border: 4px solid #fff; background: var(--pixel-blue); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 4px 4px 0px #000; display: none; }
+
+/* ── SHOP SCREEN ── */
+.shop-sec { margin-bottom: 1.25rem; }
+.shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: .625rem; }
+.sitem { background: var(--pixel-paper); border: 4px solid var(--pixel-ink5); padding: .75rem .5rem; text-align: center; cursor: pointer; box-shadow: 3px 3px 0px #000; transition: all 0.1s; display: flex; flex-direction: column; align-items: center; }
+.sitem:hover { border-color: #fff; transform: translate(-2px, -2px); box-shadow: 5px 5px 0px var(--pixel-blue); }
+.sitem.owned { border-color: var(--pixel-blue); background: #1c2e42; }
+.sitem.equipped { border-color: var(--pixel-green); background: var(--pixel-greenl); }
+.sitem-preview-box { width: 32px; height: 32px; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; }
+.sitem-preview-box svg { width: 100%; height: 100%; image-rendering: pixelated; }
+.sitem-name { font-size: 11px; color: #fff; font-weight: 700; margin-bottom: 4px; }
+.sitem-price { font-size: 11px; color: var(--pixel-gold); font-weight: 700; }
+.sitem.owned .sitem-price { color: var(--pixel-blue); }
+.sitem.equipped .sitem-price { color: var(--pixel-green); }
+.shop-msg { font-size: 12px; color: var(--pixel-green); text-align: center; margin-top: 12px; min-height: 18px; font-weight: 700; }
+
+/* ── MODALS ── */
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 999; }
+.modal-box { background: var(--pixel-bg); border: 4px solid #fff; padding: 2rem 1.5rem; text-align: center; max-width: 340px; width: 90%; box-shadow: 8px 8px 0px var(--pixel-red); }
+.modal-title { font-size: 16px; font-weight: 900; color: var(--pixel-gold); margin-bottom: .75rem; line-height: 1.6; }
+.modal-sub { font-size: 12px; color: #fff; margin-bottom: 1.5rem; line-height: 1.5; }
+.modal-inp { width: 100%; padding: 12px; margin-bottom: 1.25rem; border: 4px solid #fff; background: #000; font-size: 15px; color: #fff; text-align: center; outline: none; }
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="screen active" id="screen-title">
+  <div class="title-wrap">
+    <div class="t-deco">文化探索遊戲</div>
+    <div class="t-main">CULTURAL<br>PUPPY</div>
+    <div class="t-sub">學習華語文化</div>
+    
+    <div class="pixel-dog-container" id="title-dog-wrap">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="110" height="110">
+        <g class="base-dog">
+          <rect x="19" y="8" width="2" height="4" fill="#6d4c41"/>
+          <rect x="18" y="10" width="2" height="2" fill="#d98736"/>
+          <rect x="11" y="11" width="8" height="6" fill="#d98736"/>
+          <rect x="12" y="11" width="5" height="2" fill="#6d4c41"/>
+          <rect x="7" y="11" width="4" height="6" fill="#d98736"/>
+          <rect x="7" y="12" width="2" height="5" fill="#fcf8f2"/>
+          <rect x="8" y="17" width="2" height="3" fill="#d98736"/><rect x="8" y="19" width="2" height="1" fill="#fcf8f2"/>
+          <rect x="11" y="17" width="2" height="3" fill="#d98736"/><rect x="11" y="19" width="2" height="1" fill="#fcf8f2"/>
+          <rect x="15" y="17" width="2" height="3" fill="#d98736"/><rect x="15" y="19" width="2" height="1" fill="#fcf8f2"/>
+          <rect x="17" y="17" width="2" height="3" fill="#6d4c41"/><rect x="17" y="19" width="2" height="1" fill="#fcf8f2"/>
+          <rect x="5" y="6" width="6" height="6" fill="#d98736"/>
+          <rect x="8" y="7" width="3" height="5" fill="#6d4c41"/>
+          <rect x="4" y="8" width="3" height="4" fill="#fcf8f2"/>
+          <rect x="3" y="9" width="1" height="2" fill="#1c1a17"/>
+          <rect x="6" y="8" width="1" height="1" fill="#1c1a17"/>
+        </g>
+      </svg>
+    </div>
+    
+    <div class="nick-wrap">
+      <div class="nick-lbl">輸入你的名字</div>
+      <input class="nick-inp" id="nick-inp" type="text" maxlength="12" placeholder="PLAYER NAME">
+      <button class="btn" onclick="startGame()">開始冒險 →</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-home">
+  <div class="map-progress-container">
+    <div class="map-prog-lbl"><span>冒險地圖總進度</span><span id="map-prog-text" class="pix-font">0%</span></div>
+    <div class="map-prog-bar-wrapper">
+      <div class="map-pixel-track">
+        <div class="map-pixel-fill" id="map-bar-fill"></div>
+      </div>
+      <svg class="map-chest-node-svg" id="map-chest-reward" onclick="clickMapChest()" viewBox="0 0 16 16">
+        <rect x="2" y="4" width="12" height="10" fill="#a0522d"/>
+        <rect x="2" y="4" width="12" height="3" fill="#8b4513"/>
+        <rect x="1" y="7" width="14" height="1" fill="#11111c"/>
+        <rect x="7" y="6" width="2" height="3" fill="#ffcc00"/>
+        <rect x="4" y="4" width="1" height="10" fill="#ffcc00"/>
+        <rect x="11" y="4" width="1" height="10" fill="#ffcc00"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="inner">
+    <div class="top-bar">
+      <div class="pname" id="pname">PLAYER</div>
+      <div class="gem-pill pix-font"><div class="gem-dot"></div><span id="gem-disp">0</span> GEM</div>
+    </div>
+    
+    <div class="dog-scene" id="dog-scene">
+      <div class="dog-nametag" id="dog-nametag">PUPPY</div>
+      <div class="dog-canvas" id="dog-canvas">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <g class="base-dog">
+            <rect x="19" y="8" width="2" height="4" fill="#6d4c41"/>
+            <rect x="18" y="10" width="2" height="2" fill="#d98736"/>
+            <rect x="11" y="11" width="8" height="6" fill="#d98736"/>
+            <rect x="12" y="11" width="5" height="2" fill="#6d4c41"/>
+            <rect x="7" y="11" width="4" height="6" fill="#d98736"/>
+            <rect x="7" y="12" width="2" height="5" fill="#fcf8f2"/>
+            <rect x="8" y="17" width="2" height="3" fill="#d98736"/><rect x="8" y="19" width="2" height="1" fill="#fcf8f2"/>
+            <rect x="11" y="17" width="2" height="3" fill="#d98736"/><rect x="11" y="19" width="2" height="1" fill="#fcf8f2"/>
+            <rect x="15" y="17" width="2" height="3" fill="#d98736"/><rect x="15" y="19" width="2" height="1" fill="#fcf8f2"/>
+            <rect x="17" y="17" width="2" height="3" fill="#6d4c41"/><rect x="17" y="19" width="2" height="1" fill="#fcf8f2"/>
+            <rect x="5" y="6" width="6" height="6" fill="#d98736"/>
+            <rect x="8" y="7" width="3" height="5" fill="#6d4c41"/>
+            <rect x="4" y="8" width="3" height="4" fill="#fcf8f2"/>
+            <rect x="3" y="9" width="1" height="2" fill="#1c1a17"/>
+            <rect x="6" y="8" width="1" height="1" fill="#1c1a17"/>
+          </g>
+          <g id="dog-hat"></g>
+          <g id="dog-glasses"></g>
+        </svg>
+      </div>
+      <div class="lock-overlay" id="lock-overlay">
+        <svg class="lock-ico-svg" viewBox="0 0 16 16">
+          <rect x="5" y="2" width="6" height="5" fill="none" stroke="#ff3366" stroke-width="2"/>
+          <rect x="3" y="7" width="10" height="7" fill="#ff3366"/>
+          <rect x="7" y="9" width="2" height="3" fill="#1c1c2e"/>
+        </svg>
+        <div class="lock-hint">完成前測後解鎖</div>
+      </div>
+    </div>
+    
+    <div class="sec-title">學習關卡</div>
+    <div class="lvl-grid" id="lvl-grid"></div>
+    
+    <div class="bot-nav">
+      <button class="nav-btn on" onclick="showHome()">關卡</button>
+      <button class="nav-btn" onclick="showShop()">商店</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-level">
+  <div class="inner">
+    <div class="det-header">
+      <button class="back-btn" onclick="showHome()">←</button>
+      <div class="det-title" id="det-title"></div>
+    </div>
+    <div class="act-grid">
+      <div class="act-card" onclick="startLearn()">
+        <div class="act-lbl">STUDY | 學習</div>
+        <div class="act-desc">展開知識點</div>
+      </div>
+      <div class="act-card" onclick="startChallenge()">
+        <div class="act-lbl">PLAY | 挑戰</div>
+        <div class="act-desc">選擇題挑戰</div>
+      </div>
+    </div>
+    <div id="det-info"></div>
+  </div>
+</div>
+
+<div class="screen" id="screen-learn">
+  <div class="inner">
+    <div class="det-header">
+      <button class="back-btn" id="learn-back">←</button>
+      <div class="det-title" id="learn-title"></div>
+    </div>
+    <div class="lp-wrap">
+      <div class="lp-row"><span>學習進度</span><span id="lp-text" class="pix-font">0 / 0</span></div>
+      <div class="lp-bg"><div class="lp-fill" id="lp-fill" style="width:0%"></div></div>
+    </div>
+    <div class="accordion" id="accordion"></div>
+  </div>
+</div>
+
+<div class="screen" id="screen-quiz">
+  <div class="inner">
+    <div class="quiz-top">
+      <button class="back-btn" id="quiz-back" style="visibility:hidden">←</button>
+      <div class="quiz-meta">
+        <div class="qi-row"><span id="qi-prog">第 1 題</span><span id="qi-score" class="pix-font">0 SCORE</span></div>
+        <div class="qi-bg"><div class="qi-fill" id="qi-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="quiz-lbl" id="quiz-lbl"></div>
+    <div id="quiz-body"></div>
+  </div>
+</div>
+
+<div class="screen" id="screen-result">
+  <div class="inner">
+    <div class="result-wrap">
+      <div class="r-pct pix-font" id="r-pct">80%</div>
+      <div class="r-lbl" id="r-lbl">答對 4 / 5 題</div>
+      <div class="gem-earned pix-font"><div class="gem-dot"></div><span id="r-gems">+10 GEM</span></div>
+      <div class="r-note" id="r-note"></div>
+      <div class="r-acts">
+        <button class="rbtn" id="r-retry" style="display:none">再試一次</button>
+        <button class="rbtn pri" id="r-home" onclick="showHome()">回首頁</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-shop">
+  <div class="inner">
+    <div class="det-header"><button class="back-btn" onclick="showHome()">←</button><div class="det-title">像素商店</div></div>
+    <div class="gem-pill pix-font" style="margin-bottom:1rem; width:fit-content"><div class="gem-dot"></div><span id="shop-gem">0</span> GEM</div>
+    
+    <div class="dog-scene" style="margin-bottom:1.25rem; min-height:120px">
+      <div class="dog-canvas" style="width:100px; height:100px">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <g class="base-dog">
+            <rect x="19" y="8" width="2" height="4" fill="#6d4c41"/>
+            <rect x="18" y="10" width="2" height="2" fill="#d98736"/>
+            <rect x="11" y="11" width="8" height="6" fill="#d98736"/>
+            <rect x="12" y="11" width="5" height="2" fill="#6d4c41"/>
+            <rect x="7" y="11" width="4" height="6" fill="#d98736"/>
+            <rect x="7" y="12" width="2" height="5" fill="#fcf8f2"/>
+            <rect x="8" y="17" width="2" height="3" fill="#d98736"/><rect x="8" y="19" width="2" height="1" fill="#fcf8f2"/>
+            <rect x="11" y="17" width="2" height="3" fill="#d98736"/><rect x="11" y="19" width="2" height="1" fill="#fcf8f2"/>
+            <rect x="15" y="17" width="2" height="3" fill="#d98736"/><rect x="15" y="19" width="2" height="1" fill="#fcf8f2"/>
+            <rect x="17" y="17" width="2" height="3" fill="#6d4c41"/><rect x="17" y="19" width="2" height="1" fill="#fcf8f2"/>
+            <rect x="5" y="6" width="6" height="6" fill="#d98736"/>
+            <rect x="8" y="7" width="3" height="5" fill="#6d4c41"/>
+            <rect x="4" y="8" width="3" height="4" fill="#fcf8f2"/>
+            <rect x="3" y="9" width="1" height="2" fill="#1c1a17"/>
+            <rect x="6" y="8" width="1" height="1" fill="#1c1a17"/>
+          </g>
+          <g id="sdog-hat"></g>
+          <g id="sdog-glass"></g>
+        </svg>
+      </div>
+    </div>
+    
+    <div class="shop-sec">
+      <div class="sec-title">小狗裝飾品</div>
+      <div class="shop-grid" id="shop-deco"></div>
+    </div>
+    
+    <div class="shop-msg" id="shop-msg"></div>
+    
+    <div class="bot-nav" style="margin-top:1rem">
+      <button class="nav-btn" onclick="showHome()">關卡</button>
+      <button class="nav-btn on">商店</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="modal-bg" id="modal-pre" style="display:none">
+  <div class="modal-box">
+    <div class="modal-title">學習前挑戰！</div>
+    <div class="modal-sub">完成 5 題前測解鎖狗狗和全部關卡</div>
+    <button class="btn red" onclick="confirmPreTest()">確定開始</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-dog" style="display:none">
+  <div class="modal-box">
+    <div class="modal-title">獲得狗狗夥伴！</div>
+    <div class="modal-sub">快幫你的狗狗取個名字吧</div>
+    <input class="modal-inp" id="dog-name-inp" type="text" maxlength="8" placeholder="輸入狗狗名字...">
+    <button class="btn red" onclick="confirmDogName()">確定名字 ✓</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-final-chest" style="display:none">
+  <div class="modal-box" style="box-shadow: 8px 8px 0px var(--pixel-gold); border-color: var(--pixel-gold);">
+    <svg style="width:64px; height:64px; margin-bottom:1rem;" viewBox="0 0 16 16">
+      <rect x="2" y="4" width="12" height="10" fill="#ffcc00"/>
+      <rect x="2" y="7" width="12" height="7" fill="#d4a017"/>
+      <rect x="1" y="6" width="14" height="1" fill="#11111c"/>
+      <rect x="7" y="5" width="2" height="3" fill="#ff3366"/>
+    </svg>
+    <div class="modal-title" style="color: var(--pixel-gold); font-size: 18px;">大寶箱已打開！</div>
+    <div class="modal-sub" id="final-chest-text" style="font-size: 14px; text-align: left; line-height: 1.7; background: #12121c; padding: 12px; border: 2px solid var(--pixel-ink5);">
+    </div>
+    <button class="btn red" style="margin-top: 1rem;" onclick="closeFinalChest()">太棒了！</button>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════ DATA ═══════════════════════════════ */
+const LEVEL_ICONS = {
+  0: `<svg viewBox="0 0 16 16"><rect x="3" y="5" width="10" height="9" fill="#ff3366"/><rect x="2" y="3" width="12" height="3" fill="#ff5c8a"/><rect x="7" y="3" width="2" height="11" fill="#ffcc00"/><rect x="2" y="7" width="12" height="2" fill="#ffcc00"/><rect x="5" y="1" width="3" height="3" fill="none" stroke="#ffcc00" stroke-width="1"/><rect x="8" y="1" width="3" height="3" fill="none" stroke="#ffcc00" stroke-width="1"/></svg>`, 
+  1: `<svg viewBox="0 0 16 16"><rect x="7" y="7" width="2" height="2" fill="#ffcc00"/><rect x="4" y="4" width="2" height="2" fill="#00ffcc"/><rect x="10" y="4" width="2" height="2" fill="#00ffcc"/><rect x="4" y="10" width="2" height="2" fill="#00ffcc"/><rect x="10" y="10" width="2" height="2" fill="#00ffcc"/><rect x="7" y="1" width="2" height="2" fill="#ff3366"/><rect x="7" y="13" width="2" height="2" fill="#ff3366"/><rect x="1" y="7" width="2" height="2" fill="#ff3366"/><rect x="13" y="7" width="2" height="2" fill="#ff3366"/></svg>`, 
+  2: `<svg viewBox="0 0 16 16"><rect x="2" y="3" width="4" height="4" fill="#3399ff"/><rect x="1" y="7" width="6" height="6" fill="#3399ff"/><rect x="10" y="3" width="4" height="4" fill="#ff5c8a"/><rect x="9" y="7" width="6" height="6" fill="#ff5c8a"/></svg>`  
+};
+
+const LEVELS = [
+  {
+    id:0, name:'祝賀送禮',
+    sections:[
+      { key:'wedding', title:'結婚',
+        items:[
+          {zh:'百年好合', pin:'', mean:'一百年都很好地在一起。'},
+          {zh:'永浴愛河', pin:'', mean:'永遠泡在「愛的小河」，意思是被愛包圍。'},
+          {zh:'白頭偕老', pin:'bái tóu xié lǎo', mean:'直到頭髮變白，表示在一起直到老。'},
+          {zh:'琴瑟和鳴', pin:'qín sè hé míng', mean:'「琴」、「瑟」是古代的樂器。夫妻的關係就像琴和瑟一起彈奏一樣悅耳，表示相處舒適、不吵架。'},
+        ]
+      },
+      { key:'bday', title:'祝壽',
+        note:'注意：適合祝福六十歲以上長輩生日，在華人文化中健康且長壽是對長輩很好的祝福，但如果對六十歲以下的人或是平輩、小輩說，代表你覺得「他老了」，反而不禮貌喔！',
+        items:[
+          {zh:'福如東海', pin:'Fú rú dōng hǎi', mean:'福氣像東海的水一樣多，祝福他總是幸福、順利。'},
+          {zh:'壽比南山', pin:'Shòu bǐ nán shān', mean:'壽命可以和南山相比較，祝福長壽。'},
+          {zh:'松柏長青', pin:'Sōng bǎi cháng qīng', mean:'松樹和柏樹都是很強壯的樹，葉子四季都是綠色的，這句話祝福長輩的身體像松樹和柏樹一樣強壯，永遠健康有活力。'},
+        ]
+      },
+      { key:'career', title:'事業',
+        items:[
+          {zh:'財源廣進', pin:'', mean:'祝福賺很多錢。'},
+          {zh:'生意興隆', pin:'', mean:'祝福有很多客人、生意好、可以賺很多錢。'},
+          {zh:'開市大吉', pin:'', mean:'祝賀新店開張順利。'},
+          {zh:'大展鴻圖', pin:'', mean:'祝福能在工作上充分發揮、開很多間公司。'},
+        ]
+      },
+      { key:'general', title:'通用',
+        items:[
+          {zh:'萬事如意', pin:'', mean:'所有事情都往好的方向發展。'},
+          {zh:'心想事成', pin:'', mean:'心裡想的事情都能成真。'},
+          {zh:'健康平安', pin:'', mean:'祝福身體健康、一切平安。'},
+        ]
+      },
+      { key:'gift', title:'送禮注意', isFlip:true,
+        items:[
+          {front:'[!] 刀具、剪刀', back:'象徵「切斷情感」或切割婚緣'},
+          {front:'[!] 鐘錶',        back:'「送鐘」與「送終」諧音，不吉利'},
+          {front:'[!] 傘',          back:'音像「散」，代表分離、分散'},
+          {front:'[!] 手帕',        back:'傳統上用在喪事，象徵擦眼淚，不吉利'},
+          {front:'[!] 黑色或白色禮物', back:'傳統喜事忌諱黑白，包裝應以紅色、金色為主'},
+          {front:'[!] 單數金額',   back:'華人注重成雙成對，選尾數為「2」、「6」；避免「4」（諧音「死」）'},
+        ]
+      },
+    ],
+    questions:[
+      { q:'你的好朋友今天要結婚了，哪一個祝賀詞「最不適合」出現在婚禮上？', opts:['A. 琴瑟和鳴','B. 永浴愛河','C. 松柏長青','D. 百年好合'], ans:2, ex:'松柏長青是用來祝壽六十歲以上長輩的，用在婚禮上不合適！' },
+      { q:'王先生開了一間新的咖啡店，你應該送哪一張賀卡給他？', opts:['A. 祝您開市大吉','B. 祝您福如東海','C. 祝您早生貴子','D. 祝您白頭偕老'], ans:0, ex:'開市大吉是祝賀新店開張順利的用語，最合適！' },
+      { q:'關於華人「紅包」的送禮習慣，下列哪一個行為是正確的？', opts:['A. 包777元給結婚的朋友，因為是lucky seven','B. 紅包金額要避開單數，並選擇雙數','C. 準備4,400元，因為4是吉利數字','D. 用白色信封裝禮金，代表純潔'], ans:1, ex:'華人婚禮紅包要選雙數，避開「4」（諧音「死」），也避免黑白色包裝。' },
+      { q:'哪一個祝賀詞是用樂器來比喻夫妻相處很和諧、不吵架？', opts:['A. 珠聯璧合','B. 琴瑟和鳴','C. 萬事如意','D. 永浴愛河'], ans:1, ex:'琴瑟和鳴，「琴」和「瑟」是古代樂器，比喻夫妻相處如音樂般和諧。' },
+      { q:'如果你想祝福 80 歲的張奶奶「福氣很多」，你會說哪一句話？', opts:['A. 心想事成','B. 生意興隆','C. 財源廣進','D. 福如東海'], ans:3, ex:'福如東海意思是「福氣像東海的水一樣多」，非常適合祝福長輩！' },
+    ],
+    match:[
+      { chip:'白頭偕老', sentence:'祝福你們（　　），直到頭髮變白依然相愛。' },
+      { chip:'萬事如意', sentence:'祝福你（　　），所有事情都順利！' },
+      { chip:'財源廣進', sentence:'祝福你在新的一年（　　）、賺很多錢。' },
+      { chip:'壽比南山', sentence:'祝福陳爺爺（　　），能夠長長久久的陪著我們。' },
+      { chip:'永浴愛河', sentence:'祝福這對新人能夠（　　）、一直愛著彼此！' },
+    ],
+  },
+  {
+    id:1, name:'節慶習俗',
+    isFestival: true,
+    festivals:[
+      { key:'qingming', title:'清明節', date:'4月5日', meaning:'祭祖與掃墓，表達對祖先的敬意與思念。', things:'掃墓（整理祖先的墳墓）、踏青（去郊外散步）、吃潤餅（冷的食物）', taboo:'這是一個嚴肅的節日，見面時通常不說「清明節快樂」，而是說「清明平安」。', story:'' },
+      { key:'duanwu', title:'端午節', date:'農曆5月5日', meaning:'天氣變熱進入夏天，蚊蟲變多，傳統多為驅邪、消毒與祈福。', things:'吃粽子、划龍舟、掛艾草、立蛋、配戴香包', taboo:'', story:'屈原的故事：屈原是古代楚國愛國官員。因被陷害流放最後跳入江中。\n\n粽子由來：百姓不希望魚蝦吃屈原身體，用竹葉包米飯丟入江中餵魚。\n\n龍舟由來：民眾划船在江上搜尋屈原，演變成比賽。' },
+      { key:'moon', title:'中秋節', date:'農曆8月15', meaning:'月亮最圓的時候。「圓」代表「團圓」——與家人聚在一起。', things:'賞月、吃月餅、吃柚子、烤肉（台灣限定）', taboo:'', story:'嫦娥奔月：壞人逼嫦娥交出長生不老藥，危急下嫦娥喝下藥水飛向月亮定居。' },
+    ],
+    questions:[
+      { q:'當你在清明節這天遇到華人朋友時，說哪一句問候語最禮貌、最適當？', opts:['A. 清明節快樂','B. 祝你發大財','C. 清明平安','D. 好久不見'], ans:2, fill:'清明節是祭祖與掃墓的嚴肅節日，忌諱說「快樂」，說「清明平安」才不失禮。' },
+      { q:'在台灣，中秋節除了賞月、吃月餅和柚子之外，還有哪一個「台灣限定」的流行活動？', opts:['A. 划龍舟','B. 在戶外烤肉','C. 去郊外掃墓','D. 在中午立蛋'], ans:1, ex:'中秋節和家人朋友一起在戶外烤肉，是台灣非常特別且流行的限定活動。' },
+      { q:'端午節有許多特別的習俗。老百姓把米飯包進竹葉做成「粽子」投入江中，最初的目的是什麼？', opts:['A. 為了讓國王知道百姓很想念屈原','B. 為了讓跳入江中的屈原有東西可以吃','C. 為了辦一場水上的美食慶祝活動','D. 為了餵飽江裡的魚蝦，不讓牠們吃掉屈原的身體'], ans:3, ex:'百姓因為愛戴屈原，為了不讓魚蝦吃掉他的身體，才將米飯包入竹葉投入江中餵魚，後來演變成吃粽子的習俗。' },
+      { q:'關於中秋節「嫦娥奔月」的故事，下列哪一個敘述是正確的？', opts:['A. 嫦娥因為想變成神仙，所以偷偷背叛丈夫喝下仙藥','B. 后羿的壞學生逼嫦娥交出仙藥，危急下嫦娥喝下了藥','C. 嫦娥的身體變重，最後掉進了離地球最近的大海裡','D. 用神弓射下了九個月亮，拯救了凡間的人類'], ans:1, ex:'嫦娥是為了不讓壞人拿到寶貴的仙藥，才在危急下喝下藥水、飛上月亮。' },
+      { q:'古人為什麼把端午節看作是「惡月」，並有掛艾草、配戴香包等傳統習俗？', opts:['A. 因為這個月天氣變熱、進入夏天，蚊蟲變多容易生病，需要驅邪和防疫','B. 因為這個月經常下大雨，農夫沒有辦法在田裡種出好吃的粽子','C. 因為這個月天上有十個太陽，把凡間的土地都曬乾了','D. 因為壞官員在這個月說了屈原的壞話，國王聽信了讒言'], ans:0, ex:'夏季蚊蟲與疾病變多，古人透過各種習俗來消毒與祈福。' },
+    ],
+    match:[],
+  },
+  {
+    id:2, name:'家人稱謂',
+    isFamily: true,
+    questions:[
+      { q:'曉華遇見了爸爸的爸爸，曉華應該叫他甚麼？', opts:['A. 外公','B. 叔叔','C. 爺爺','D. 伯伯'], ans:2, ex:'爸爸的爸爸在中文稱謂裡叫做「爺爺」。' },
+      { q:'阿張是你的叔叔，阿強是你的伯伯，請問阿張與阿強之間的關係為何？', opts:['A. 阿強是阿張的弟弟','B. 阿張是阿強的弟弟','C. 兩人是表兄弟','D. 兩人是父子關係'], ans:1, ex:'叔叔是爸爸的弟弟，伯伯是爸爸的哥哥，所以阿張（叔叔）是阿強（伯伯）的弟弟。' },
+      { q:'你的阿姨的媽媽是你的...？', opts:['A. 奶奶','B. 外婆','C. 姑姑','D. 嬸嬸'], ans:1, ex:'阿姨是媽媽的姊妹，她們的媽媽就是你的「外婆」。' },
+      { q:'媽媽的弟弟是你的...？', opts:['A. 舅舅','B. 叔叔','C. 姑仗','D. 伯伯'], ans:0, ex:'媽媽的兄弟在中文稱謂裡通稱為「舅舅」。' },
+      { q:'爸爸的姊姊是跨你的...？', opts:['A. 阿姨','B. 嬸嬸','C. 姑姑','D. 舅媽'], ans:2, ex:'爸爸的姊妹在中文稱謂裡通稱為「姑姑」。' }
+    ],
+    sections:[], match:[]
+  },
+];
+
+// 修正點：所有裝飾品像素矩陣微縮、對齊坐標修正至頭部（左上方）
+const SHOP = {
+  deco: [
+    { id: 'hat', name: '小帽子', price: 12, slot: 'hat', svg: `<rect x="5" y="2" width="6" height="3" fill="#1e1e1e"/><rect x="4" y="5" width="8" height="1" fill="#ff3366"/>` },
+    { id: 'bow', name: '蝴蝶結', price: 8, slot: 'hat', svg: `<rect x="5" y="4" width="2" height="2" fill="#ff3366"/><rect x="8" y="4" width="2" height="2" fill="#ff3366"/><rect x="7" y="4" width="1" height="1" fill="#fff"/>` },
+    { id: 'crown', name: '小皇冠', price: 22, slot: 'hat', svg: `<path d="M5,5 L6,2 L8,4 L10,2 L11,5 Z" fill="#ffcc00"/><rect x="5" y="5" width="7" height="1" fill="#d4a017"/>` },
+    { id: 'glass', name: '太陽眼鏡', price: 18, slot: 'glass', svg: `<rect x="3" y="8" width="2" height="1.5" fill="#111"/><rect x="6" y="8" width="2" height="1.5" fill="#111"/><rect x="5" y="8" width="1" height="0.5" fill="#fff"/>` },
+    { id: 'cap', name: '鴨舌帽', price: 10, slot: 'hat', svg: `<rect x="5" y="3" width="5" height="3" fill="#3399ff"/><rect x="3" y="5" width="2" height="1" fill="#ffffff"/>` },
+    { id: 'flower', name: '小花花', price: 7, slot: 'hat', svg: `<rect x="6" y="3" width="1" height="1" fill="#ffcbd6"/><rect x="5" y="4" width="3" height="1" fill="#ffcbd6"/><rect x="6" y="5" width="1" height="1" fill="#ffcbd6"/><rect x="6" y="4" width="1" height="1" fill="#ffcc00"/>` },
+  ]
+};
+
+/* ═════════════════════ STATE ═════════════════════ */
+let S={nickname:'',dogName:'小餅',gems:0,preScore:null,best:[null,null,null],stars:[0,0,0],unlocked:[true,false,false],dogOk:false,eq:{hat:'',glass:''},owned:[],opened:[[],[],[]],chestOpened:false};
+const LS = 'cp_pixel_v4';
+
+function load(){try{const d=localStorage.getItem(LS);if(d)S=JSON.parse(d);}catch(e){}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+
+let CL=null, MODE='pre', QS=[], QI=0, CC=0, ANS=false, MA={};
+
+/* ═════════════════════ HELPERS ═════════════════════ */
+function ss(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+id).classList.add('active');}
+
+function updateMapProgressBar() {
+  let doneCount = 0;
+  S.best.forEach(b => { if(b !== null) doneCount++; });
+  
+  const pct = Math.round((doneCount / 3) * 100);
+  document.getElementById('map-prog-text').textContent = pct + '%';
+  document.getElementById('map-bar-fill').style.width = pct + '%';
+  
+  const chestEl = document.getElementById('map-chest-reward');
+  if (doneCount === 3) {
+    chestEl.classList.add('unlocked');
+  } else {
+    chestEl.classList.remove('unlocked');
+  }
+}
+
+/* ═════════════════════ GAME START ═════════════════════ */
+// 修正點：雙重安全閥機制。點選開始冒險後百分之百清空歷史干擾，無縫強推 Modal 前測
+function startGame(){
+  const v=document.getElementById('nick-inp').value.trim();
+  if(!v){alert('請輸入名字！');return;}
+  
+  localStorage.removeItem(LS); // 強行刮除可能衝突的快取暫存
+  S={
+    nickname:v,
+    dogName:'小餅',
+    gems:0,
+    preScore:null,
+    best:[null,null,null],
+    stars:[0,0,0],
+    unlocked:[true,false,false],
+    dogOk:false,
+    eq:{hat:'',glass:''},
+    owned:[],
+    opened:[[],[],[]],
+    chestOpened:false
+  };
+  
+  save();
+  document.getElementById('modal-pre').style.display='flex';
+}
+
+// 修正點：點確認後，確保呼叫 ss('quiz') 與核心渲染 renderQ() 依序執行，題目絕對順暢跑出
+function confirmPreTest(){
+  document.getElementById('modal-pre').style.display='none';
+  
+  // 建立前測題目庫
+  const pick = (arr, n) => [...arr].sort(() => Math.random() - .5).slice(0, n);
+  QS = [...pick(LEVELS[0].questions, 2), ...pick(LEVELS[1].questions, 3)].sort(() => Math.random() - .5);
+  
+  QI=0; CC=0; ANS=false; MODE='pre';
+  document.getElementById('quiz-lbl').textContent = '[SYSTEM] 前測關卡：完成後即可解鎖夥伴！';
+  document.getElementById('quiz-back').style.visibility='hidden';
+  
+  ss('quiz'); 
+  renderQ(); 
+}
+
+/* ═════════════════════ HOME ═════════════════════ */
+function showHome(){
+  document.getElementById('pname').textContent='PLAYER: '+S.nickname;
+  document.getElementById('gem-disp').textContent=S.gems;
+  renderLevels();
+  renderDog();
+  updateMapProgressBar();
+  ss('home');
+  
+  const allDone = S.best.every(b => b !== null);
+  if (allDone && !S.chestOpened) {
+    setTimeout(() => { triggerFinalChestPopup(); }, 400);
+  }
+}
+
+function renderLevels(){
+  const g=document.getElementById('lvl-grid');g.innerHTML='';
+  LEVELS.forEach((lv,i)=>{
+    const locked=!S.unlocked[i],best=S.best[i];
+    const c=document.createElement('div');
+    c.className='lvl-card'+(locked?' locked':'')+(best!==null?' done':'');
+    
+    c.innerHTML=`<div class="lvl-icon-box">${LEVEL_ICONS[i]}</div>` +
+                `<div class="lvl-info-text">` +
+                  `<div class="lvl-name">${lv.name}</div>` +
+                  (best!==null?`<div class="lvl-score">最高紀錄：${best}%</div>`:`<div class="lvl-score" style="color:var(--pixel-ink5);">未挑戰</div>`) +
+                `</div>`;
+                
+    if(!locked) c.onclick=()=>openLevel(i);
+    g.appendChild(c);
+  });
+}
+
+/* ═════════════════════ LEVEL ═════════════════════ */
+function openLevel(idx){
+  CL=idx;const lv=LEVELS[idx];
+  document.getElementById('det-title').textContent=lv.name;
+  const cats = lv.id === 2 ? 1 : (lv.isFestival ? lv.festivals.length : lv.sections.length);
+  const qs = lv.questions.length;
+  document.getElementById('det-info').innerHTML=`<div style="background:var(--pixel-paper);border:2px solid var(--pixel-ink5);padding:10px;font-size:12px;color:#fff;">${cats} 個知識類別・${qs} 題挑戰${S.best[idx]!==null?' ・ 最高紀錄：'+S.best[idx]+'%':''}</div>`;
+  ss('level');
+}
+
+/* ═══════════════ LEARN ═══════════════ */
+function startLearn(){
+  const lv=LEVELS[CL];
+  document.getElementById('learn-title').textContent=lv.name;
+  document.getElementById('learn-back').onclick=()=>openLevel(CL);
+  if(!S.opened[CL])S.opened[CL]=[];
+  
+  if(lv.isFestival) buildFestivalLearn(lv);
+  else if(lv.isFamily) buildFamilyLearn();
+  else buildAccordion(lv);
+  ss('learn');
+}
+
+function buildFestivalLearn(lv){
+  const wrap=document.getElementById('accordion');wrap.innerHTML='';
+  const total=lv.festivals.length;
+  updateLP((S.opened[CL]||[]).length, total);
+  
+  lv.festivals.forEach((f, fi)=>{
+    const isOpen=(S.opened[CL]||[]).includes(f.key);
+    const div=document.createElement('div');
+    div.className='acc-item'+(isOpen?' open':'');
+    
+    let bodyHtml = `<div class="festival-card" style="border:none; box-shadow:none; margin-bottom:0;">`+
+                   `<div style="font-size:11px; margin-bottom:6px; color:var(--pixel-gold);">日期：${f.date}</div>`+
+                   `<div class="festival-meaning">>> <strong>意義：</strong>${f.meaning}</div>`+
+                   `<div class="festival-things" style="margin-top:8px">> <strong>習俗活動：</strong><br>${f.things}</div>`;
+    if(f.taboo) bodyHtml += `<div class="festival-taboo">[禁忌] ${f.taboo}</div>`;
+    if(f.story) bodyHtml += `<div class="festival-story">${f.story.replace(/\n/g,'<br>')}</div>`;
+    bodyHtml += `</div>`;
+    
+    div.innerHTML=`<div class="acc-head" onclick="toggleFestivalAcc(${fi},'${f.key}')">${f.title}<span class="acc-arrow">▼</span></div>`+
+                  `<div class="acc-body">${bodyHtml}</div>`;
+    wrap.appendChild(div);
+  });
+}
+
+function toggleFestivalAcc(fi, key){
+  const items=document.querySelectorAll('#accordion .acc-item');
+  const item=items[fi];const wasOpen=item.classList.contains('open');
+  item.classList.toggle('open');
+  if(!wasOpen){
+    if(!S.opened[CL])S.opened[CL]=[];
+    if(!S.opened[CL].includes(key)){
+      S.opened[CL].push(key);save();
+      updateLP(S.opened[CL].length, LEVELS[CL].festivals.length);
+    }
+  }
+}
+
+function buildFamilyLearn(){
+  const wrap=document.getElementById('accordion');wrap.innerHTML='';
+  document.getElementById('lp-fill').style.width='100%';
+  document.getElementById('lp-text').textContent='MAX';
+
+  const basics=[
+    {zh:'爸爸',en:'father'},{zh:'媽媽',en:'mother'},
+    {zh:'哥哥',en:'older brother'},{zh:'弟弟',en:'younger brother'},
+    {zh:'姐姐',en:'older sister'},{zh:'妹妹',en:'younger sister'},
+  ];
+  const intro=document.createElement('div');intro.className='family-intro';
+  intro.innerHTML=`<div style="font-size:12px;font-weight:700;color:var(--pixel-green);margin-bottom:8px;">[基礎稱謂]</div>`+
+    basics.map(b=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:2px dashed var(--pixel-ink5)"><span style="font-weight:700;font-size:14px;color:#fff">${b.zh}</span><span style="color:var(--pixel-blue);font-size:12px">${b.en}</span></div>`).join('');
+  wrap.appendChild(intro);
+
+  const slogan=document.createElement('div');slogan.className='family-slogan';
+  slogan.textContent='區分「爸爸的家人」與「媽媽的家人」親屬：';
+  wrap.appendChild(slogan);
+
+  const btnWrap=document.createElement('div');btnWrap.className='family-team-btns';
+  const dadBtn=document.createElement('button');dadBtn.className='team-btn';dadBtn.innerHTML='爸爸的家人';
+  const momBtn=document.createElement('button');momBtn.className='team-btn';momBtn.innerHTML='媽媽的家人';
+  btnWrap.appendChild(dadBtn);btnWrap.appendChild(momBtn);wrap.appendChild(btnWrap);
+
+  const listArea=document.getElementById('fl-list');wrap.appendChild(listArea);
+
+  const DAD=[
+    {from:'哥哥',to:'伯伯',pin:'Bóbo'},{from:'弟弟',to:'叔叔',pin:'Shūshu'},
+    {from:'姊妹',to:'姑姑',pin:'Gūgu'},{from:'爸爸',to:'爺爺',pin:'Yéye'},{from:'媽媽',to:'奶奶',pin:'Nǎinai'},
+  ];
+  const MOM=[
+    {from:'兄弟',to:'舅舅',pin:'Jiùjiu'},{from:'姊妹',to:'阿姨',pin:'Āyí'},
+    {from:'爸爸',to:'外公',pin:'Wàigōng'},{from:'媽媽',to:'外婆',pin:'Wàipó'},
+  ];
+  function showTeam(data,me,other,cls){
+    other.className='team-btn';me.className='team-btn '+cls;
+    listArea.innerHTML='';
+    const ul=document.createElement('div');ul.className='team-list';
+    data.forEach(d=>{
+      const item=document.createElement('div');item.className='team-item';
+      item.innerHTML=`<div class="team-zh">${d.from}</div><div class="team-arrow">→</div><div class="team-target">${d.to}</div><div class="team-pin">${d.pin}</div>`;
+      ul.appendChild(item);
+    });
+    listArea.appendChild(ul);
+  }
+  dadBtn.onclick=()=>showTeam(DAD,dadBtn,momBtn,'active-dad');
+  momBtn.onclick=()=>showTeam(MOM,momBtn,dadBtn,'active-mom');
+
+  const treeDiv=document.createElement('div');
+  treeDiv.innerHTML=`<div class="family-slogan">三代家族樹（以「我」為中心）</div>
+  <div class="simple-tree">
+    <div class="st-row">
+      <div class="st-node">爺爺</div>
+      <div class="st-node">奶奶</div>
+      <div style="width:30px"></div>
+      <div class="st-node">外公</div>
+      <div class="st-node">外婆</div>
+    </div>
+    <div class="st-row" style="height:14px;">
+      <div style="width:118px; display:flex; justify-content:center;"><div class="st-conn-v"></div></div>
+      <div style="width:30px"></div>
+      <div style="width:118px; display:flex; justify-content:center;"><div class="st-conn-v"></div></div>
+    </div>
+    <div class="st-row">
+      <div class="st-node parent">爸爸</div>
+      <div style="width:30px; display:flex; align-items:center;"><div class="st-conn-h" style="width:100%;"></div></div>
+      <div class="st-node parent">媽媽</div>
+    </div>
+    <div class="st-conn-v"></div>
+    <div class="st-row">
+      <div class="st-node">哥哥</div>
+      <div class="st-node">姐姐</div>
+      <div class="st-node me">我</div>
+      <div class="st-node">弟弟</div>
+      <div class="st-node">妹妹</div>
+    </div>
+  </div>`;
+  wrap.appendChild(treeDiv);
+}
+
+function buildAccordion(lv){
+  const wrap=document.getElementById('accordion');wrap.innerHTML='';
+  const total=lv.sections.length;
+  updateLP((S.opened[CL]||[]).length,total);
+  lv.sections.forEach((sec,si)=>{
+    const isOpen=(S.opened[CL]||[]).includes(sec.key);
+    const div=document.createElement('div');
+    div.className='acc-item'+(isOpen?' open':'');
+    div.innerHTML=`<div class="acc-head" onclick="toggleAcc(${si},'${sec.key}')">${sec.title}<span class="acc-arrow">▼</span></div><div class="acc-body"></div>`;
+    wrap.appendChild(div);
+    const body=div.querySelector('.acc-body');
+    if(sec.note){const n=document.createElement('div');n.className='acc-note';n.textContent=sec.note;body.appendChild(n);}
+    if(sec.isFlip){
+      const fg=document.createElement('div');fg.className='flip-grid';
+      sec.items.forEach(it=>{
+        const fc=document.createElement('div');fc.className='flip-card';
+        fc.innerHTML=`<div class="flip-inner"><div class="flip-front"><div class="flip-warn-badge">[!]</div><div class="flip-lbl">${it.front}</div><div class="flip-hint">點擊翻轉</div></div><div class="flip-back"><div class="flip-back-text">${it.back}</div></div></div>`;
+        fc.onclick=()=>fc.classList.toggle('flipped');fg.appendChild(fc);
+      });
+      body.appendChild(fg);
+    } else {
+      const vl=document.createElement('div');vl.className='vocab-list';
+      sec.items.forEach(it=>{
+        const vi=document.createElement('div');vi.className='vocab-item';
+        vi.innerHTML=`<div class="vocab-zh">${it.zh}</div>${it.pin?`<div class="vocab-pin">${it.pin}</div>`:''}<div class="vocab-mean">${it.mean}</div>`;
+        vl.appendChild(vi);
+      });
+      body.appendChild(vl);
+    }
+  });
+}
+function toggleAcc(si,key){
+  const items=document.querySelectorAll('#accordion .acc-item');
+  const item=items[si];const wasOpen=item.classList.contains('open');
+  item.classList.toggle('open');
+  if(!wasOpen){
+    if(!S.opened[CL])S.opened[CL]=[];
+    if(!S.opened[CL].includes(key)){S.opened[CL].push(key);save();updateLP(S.opened[CL].length,LEVELS[CL].sections.length);}
+  }
+}
+function updateLP(n,total){
+  const pct=total?Math.round(n/total*100):0;
+  document.getElementById('lp-fill').style.width=pct+'%';
+  document.getElementById('lp-text').textContent=n+' / '+total;
+}
+
+/* ── CHALLENGE ── */
+function startChallenge(){
+  const lv=LEVELS[CL];
+  QS=[...lv.questions].sort(()=>Math.random()-.5);
+  QI=0;CC=0;ANS=false;MODE='quiz';
+  document.getElementById('quiz-lbl').textContent='[CHALLENGE] 選擇題挑戰進行中...';
+  document.getElementById('quiz-back').style.visibility='visible';
+  document.getElementById('quiz-back').onclick=()=>openLevel(CL);
+  ss('quiz');renderQ();
+}
+
+function renderQ(){
+  const q=QS[QI],total=QS.length;
+  document.getElementById('qi-prog').textContent=`進度 ${QI+1} / ${total}`;
+  document.getElementById('qi-score').textContent=CC+' HIT';
+  document.getElementById('qi-fill').style.width=((QI/total)*100)+'%';
+  ANS=false;
+  const isLast=QI===total-1;
+  document.getElementById('quiz-body').innerHTML=
+    `<div class="q-text">${q.q}</div>`+
+    `<div class="opts">${q.opts.map((o,i)=>`<button class="opt" onclick="pick(${i})">${o}</button>`).join('')}</div>`+
+    `<div class="fb" id="fb"></div>`+
+    `<button class="next-btn" id="nxt" onclick="nextQ()">${isLast?(MODE==='pre'?'完成前測':'前往結算'):'下一題'}</button>`;
+}
+function pick(idx){
+  if(ANS)return;ANS=true;
+  const q=QS[QI];
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('fb');
+  if(idx===q.ans){document.querySelectorAll('.opt')[idx].classList.add('correct');CC++;fb.className='fb correct';fb.textContent='✓ 回答正確！';}
+  else{document.querySelectorAll('.opt')[idx].classList.add('wrong');document.querySelectorAll('.opt')[q.ans].classList.add('correct');fb.className='fb wrong';fb.textContent='✗ 答錯了。正確解答是：' + q.opts[q.ans];}
+  fb.style.display='block';document.getElementById('qi-score').textContent=CC+' HIT';
+  document.getElementById('nxt').style.display='block';
+}
+function nextQ(){
+  QI++;
+  if(QI>=QS.length){
+    if(MODE==='pre'){showPreResult();}
+    else {finishChallenge();}
+    return;
+  }
+  renderQ();
+}
+
+function showPreResult(){
+  const total=QS.length,pct=Math.round(CC/total*100);
+  S.preScore=pct;
+  S.unlocked=[true,false,false]; 
+  S.gems+=15;S.dogOk=true;save();
+  
+  document.getElementById('r-pct').textContent=pct+'%';
+  document.getElementById('r-lbl').textContent='前測結束！獲得夥伴與第一關解鎖！';
+  document.getElementById('r-gems').textContent='+15 GEM';
+  document.getElementById('r-note').textContent='冒險已開啟，快去為你的狗狗命名吧！';
+  document.getElementById('r-retry').style.display='none';
+  
+  const homeBtn = document.getElementById('r-home');
+  homeBtn.textContent='幫狗狗取名字 →';
+  homeBtn.onclick=()=>{
+    showHome();
+    setTimeout(()=> {
+      document.getElementById('modal-dog').style.display='flex';
+    }, 250);
+  };
+  ss('result');
+}
+
+function finishChallenge(){
+  const lv=LEVELS[CL];
+  const total=lv.questions.length;
+  const pct=Math.round(CC/total*100);
+  const earned=Math.max(2, Math.round(pct/10)*2);
+  if(S.best[CL]===null||pct>S.best[CL])S.best[CL]=pct;
+  
+  if (CL === 0) S.unlocked[1] = true;
+  if (CL === 1) S.unlocked[2] = true;
+
+  S.gems+=earned;save();
+  document.getElementById('r-pct').textContent=pct+'%';
+  document.getElementById('r-lbl').textContent=`得分判定: ${CC} / ${total} 正確`;
+  document.getElementById('r-gems').textContent='+'+earned+' GEM';
+  document.getElementById('r-note').textContent='冒險有新進展！快回首頁查看進度條變動！';
+  document.getElementById('r-retry').style.display='';
+  document.getElementById('r-retry').onclick=startChallenge;
+  
+  document.getElementById('r-home').textContent='回首頁';
+  document.getElementById('r-home').onclick=showHome;
+  
+  document.getElementById('gem-disp').textContent=S.gems;
+  ss('result');
+}
+
+/* ── FINAL CHEST CALCULATION ── */
+function triggerFinalChestPopup() {
+  const sum = S.best.reduce((a, b) => a + b, 0);
+  const avg = Math.round(sum / 3);
+  const pre = S.preScore || 0;
+  
+  const textEl = document.getElementById('final-chest-text');
+  
+  if (avg > pre) {
+    const growPct = pre > 0 ? Math.round(((avg - pre) / pre) * 100) : avg;
+    textEl.innerHTML = `恭喜你完成了華語文化冒險！<br><br>🌟 數據結算：<br>• 前測起點分數：${pre}%<br>• 冒險期間平均分：<span style="color:var(--pixel-gold); font-weight:900;">${avg}%</span><br>• 實力成長幅度：<span style="color:var(--pixel-green); font-weight:900;">+${growPct}%</span> 🎉`;
+  } else {
+    textEl.innerHTML = `恭喜你完成了華語文化冒險！`;
+  }
+  
+  document.getElementById('modal-final-chest').style.display = 'flex';
+}
+
+// 點擊進度條終點像素寶箱
+function clickMapChest() {
+  const allDone = S.best.every(b => b !== null);
+  if (allDone) {
+    triggerFinalChestPopup();
+  } else {
+    alert("寶箱鎖住了！必須按照順序挑戰並通關全部 3 個關卡才能解鎖喔！");
+  }
+}
+
+function closeFinalChest() {
+  S.chestOpened = true;
+  save();
+  document.getElementById('modal-final-chest').style.display = 'none';
+  updateMapProgressBar();
+}
+
+/* ── DOG & Dynamic Pixel Equipping ── */
+function confirmDogName(){
+  const v=document.getElementById('dog-name-inp').value.trim();
+  if(v)S.dogName=v;save();
+  document.getElementById('modal-dog').style.display='none';
+  renderDog();
+}
+
+function renderDog(){
+  document.getElementById('lock-overlay').style.display=S.dogOk?'none':'flex';
+  document.getElementById('dog-nametag').textContent=S.dogName;
+  
+  const hatLayer = document.getElementById('dog-hat');
+  const glassLayer = document.getElementById('dog-glasses');
+  
+  const currentHat = SHOP.deco.find(i => i.id === S.eq.hat);
+  const currentGlass = SHOP.deco.find(i => i.id === S.eq.glass);
+  
+  hatLayer.innerHTML = currentHat ? currentHat.svg : '';
+  glassLayer.innerHTML = currentGlass ? currentGlass.svg : '';
+}
+
+/* ── SHOP ── */
+function showShop(){ document.getElementById('shop-gem').textContent=S.gems; renderShop(); ss('shop'); }
+function renderShop(){
+  renderShopSec('shop-deco',SHOP.deco);
+  
+  const shat = document.getElementById('sdog-hat');
+  const sglass = document.getElementById('sdog-glass');
+  const currentHat = SHOP.deco.find(i => i.id === S.eq.hat);
+  const currentGlass = SHOP.deco.find(i => i.id === S.eq.glass);
+  
+  shat.innerHTML = currentHat ? currentHat.svg : '';
+  sglass.innerHTML = currentGlass ? currentGlass.svg : '';
+}
+
+function renderShopSec(elId,items){
+  const g=document.getElementById(elId);g.innerHTML='';
+  items.forEach(item=>{
+    const owned=S.owned.includes(item.id);
+    let eq=item.slot==='hat'?S.eq.hat===item.id:S.eq.glass===item.id;
+    const d=document.createElement('div');
+    d.className='sitem'+(eq?' equipped':owned?' owned':'');
+    
+    d.innerHTML=`<div class="sitem-preview-box"><svg viewBox="0 0 24 24">${item.svg}</svg></div>`+
+                `<div class="sitem-name">${item.name}</div>`+
+                `<div class="sitem-price">${owned?(eq?'EQUIP':'OWNED'):'💎 '+item.price}</div>`;
+    d.onclick=()=>handleShop(item);g.appendChild(d);
+  });
+}
+
+function handleShop(item){
+  const msg=document.getElementById('shop-msg'),owned=S.owned.includes(item.id);
+  if(!owned){
+    if(S.gems<item.price){msg.textContent='[ERR] GEM 數量不足！';return;}
+    S.gems-=item.price;S.owned.push(item.id);
+    document.getElementById('shop-gem').textContent=S.gems;
+  }
+  if(item.slot==='hat'){
+    S.eq.hat=S.eq.hat===item.id?'':item.id;
+    msg.textContent = S.eq.hat ? '[INFO] ' + item.name + '已穿戴' : '[INFO] 已卸下裝飾';
+  } else if(item.slot==='glass'){
+    S.eq.glass=S.eq.glass===item.id?'':item.id;
+    msg.textContent = S.eq.glass ? '[INFO] ' + item.name + '已穿戴' : '[INFO] 已卸下裝飾';
+  }
+  save();renderShop();renderDog();
+}
+
+/* ── INIT ── */
+load();
+if(S.nickname)document.getElementById('nick-inp').value=S.nickname;
+document.getElementById('nick-inp').addEventListener('keydown',e=>{if(e.key==='Enter')startGame();});
+</script>
+</body>
+</html>
